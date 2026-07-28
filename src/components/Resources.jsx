@@ -4,11 +4,13 @@ import axios from 'axios'
 const Resources = () => {
     const[data,setData]=useState([])
     const[error,setError]=useState(null)
+    const[value,setValue]=useState('posts')
     useEffect(()=>{
         const fetchData = async()=>{
             try{
-                const response =await axios.get("https://jsonplaceholder.typicode.com/posts")
+                const response =await axios.get(`https://jsonplaceholder.typicode.com/${value}`)
                 console.log(response)
+                setData(response.data)
             }
             catch(error){
                 console.log(error)
@@ -17,11 +19,32 @@ const Resources = () => {
 
         }
         fetchData()
-    },[])
+    },[value])
 
     if(error) return<>Error:{error}</>
   return (
-    <div>Resources</div>
+    <div>
+        <h1>Resource Types: {value}</h1>
+        <div>
+            <button onClick={()=>setValue('posts')}>
+                Post
+            </button>
+            <button onClick={()=>setValue('albums')}>
+                Albums
+            </button>
+            <button onClick={()=>setValue('todos')}>
+                todos
+            </button>
+        </div>
+        <ul>
+            {
+                data.map(item =>(
+                    <li key={item.id}> {item.title} </li>
+                ))
+            }
+        </ul>
+        
+    </div>
   )
 }
 
